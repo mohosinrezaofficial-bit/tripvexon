@@ -67,6 +67,10 @@ const navigation = [
 export default function HeroNavbar() {
   const pathname = usePathname();
 
+  return <HeroNavbarContent key={pathname} pathname={pathname} />;
+}
+
+function HeroNavbarContent({ pathname }: { pathname: string }) {
   const isHomePage = pathname === "/";
   const [hasScrolled, setHasScrolled] = useState(false);
 
@@ -92,13 +96,6 @@ export default function HeroNavbar() {
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
-  }, [pathname]);
-
-  // Reset mobile menu after route change.
-  useEffect(() => {
-    setMobileOpen(false);
-    setMobileDropdown(null);
-    setActiveDropdown(null);
   }, [pathname]);
 
   // Prevent background scrolling when mobile menu is open.

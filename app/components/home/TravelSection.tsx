@@ -1,6 +1,9 @@
 
 "use client";
 
+import type { ReactNode } from "react";
+import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
@@ -52,7 +55,7 @@ function TravelFeature({
 }: {
   title: string;
   description: string;
-  icon: React.ReactNode;
+  icon: ReactNode;
 }) {
   return (
     <motion.div
@@ -82,15 +85,16 @@ export default function TravelSection() {
 
       {/* BACKGROUND MAP */}
       <div className="pointer-events-none absolute -left-16 bottom-0 hidden opacity-[0.055] lg:block">
-        <img
+        <Image
           src="https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg"
           alt=""
-          className="w-[350px]"
+          width={950}
+          height={620}
+          className="h-auto w-[350px]"
         />
       </div>
 
       <div className="relative mx-auto w-full max-w-[1620px] px-5 lg:px-8">
-
         <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.12fr] lg:gap-16">
 
           {/* LEFT CONTENT */}
@@ -101,7 +105,6 @@ export default function TravelSection() {
             viewport={{ once: true, amount: 0.2 }}
             className="relative z-10"
           >
-
             {/* SUBTITLE */}
             <motion.p
               variants={fadeUpVariants}
@@ -136,7 +139,6 @@ export default function TravelSection() {
               variants={containerVariants}
               className="mt-8 space-y-7"
             >
-
               {/* FEATURE 1 */}
               <TravelFeature
                 title="Best Travel Agency"
@@ -194,27 +196,30 @@ export default function TravelSection() {
                   </svg>
                 }
               />
-
             </motion.div>
 
             {/* CTA BUTTON */}
-            <motion.a
-              variants={fadeUpVariants}
-              href="/tours"
-              whileHover={{
-                y: -4,
-                boxShadow: "0 12px 25px rgba(255,72,41,0.22)",
-              }}
-              whileTap={{ scale: 0.96 }}
-              className="group mt-12 inline-flex items-center gap-4 rounded-full bg-[#ff4829] px-8 py-[17px] text-[13px] font-semibold tracking-[0.4px] text-white transition-colors duration-300 hover:bg-[#e83d21]"
-            >
-              BOOK YOUR TRIP
+            <motion.div variants={fadeUpVariants} className="mt-12">
+              <motion.div
+                whileHover={{
+                  y: -4,
+                  boxShadow: "0 12px 25px rgba(255,72,41,0.22)",
+                }}
+                whileTap={{ scale: 0.96 }}
+                className="inline-flex rounded-full"
+              >
+                <Link
+                  href="/tours"
+                  className="group inline-flex items-center gap-4 rounded-full bg-[#ff4829] px-8 py-[17px] text-[13px] font-semibold tracking-[0.4px] text-white transition-colors duration-300 hover:bg-[#e83d21]"
+                >
+                  BOOK YOUR TRIP
 
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 transition-transform duration-300 group-hover:rotate-45">
-                <ArrowUpRight size={19} strokeWidth={2} />
-              </span>
-            </motion.a>
-
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 transition-transform duration-300 group-hover:rotate-45">
+                    <ArrowUpRight size={19} strokeWidth={2} />
+                  </span>
+                </Link>
+              </motion.div>
+            </motion.div>
           </motion.div>
 
           {/* RIGHT IMAGE CONTENT */}
@@ -303,7 +308,6 @@ export default function TravelSection() {
                 TRAVEL
               </span>
             </motion.div>
-
           </div>
 
         </div>
